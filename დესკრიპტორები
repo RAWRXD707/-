@@ -1,0 +1,104 @@
+class Character:
+    name: str
+    level: int
+    experience: int
+    health: int
+    mana: int
+
+
+    def __init__(self, name, level=1, experience=0, health=100, mana=50):
+        self.name = name
+        self.level = level
+        self.experience = experience
+        self.health = health
+        self.mana = mana
+
+    def __str__(self):
+        return f"{self.name} (Level {self.level})"
+
+    def display_stats(self):
+        print(f"=== {self.name} (Level {self.level}) ===")
+        print(f"Health: {self.health}")
+        print(f"Mana: {self.mana}")
+        print(f"Experience: {self.experience}")
+
+
+    def gain_experience(self, amount):
+        self.experience += amount
+        print(f"{self.name} gained {amount} experience!")
+
+        while self.experience >= 100:
+            self.experience -= 100
+            self.level_up()
+
+    def level_up(self):
+        self.level += 1
+        self.health += 20
+        self.mana += 10
+        print(f"{self.name} is now level {self.level}!")
+
+    def take_damage(self, damage):
+        self.health -= damage
+        if self.health < 0:
+            self.health = 0
+        print(f"{self.name} took {damage} damage Health: {self.health}")
+
+    def heal(self, amount):
+        self.health += amount
+        print(f"{self.name} healed by {amount} Health: {self.health}")
+
+    def is_alive(self):
+        return self.health > 0
+
+
+class Warrior(Character):
+    def __init__(self, name):
+        super().__init__(name)
+        self.strength = 10
+        self.defense = 8
+
+    def power_attack(self):
+        if self.mana >= 10:
+            self.mana -= 10
+            return self.strength * 2
+        return 0
+
+
+class Mage(Character):
+    def __init__(self, name):
+        super().__init__(name)
+        self.intelligence = 10
+        self.spell_power = 8
+
+    def cast_fireball(self):
+        if self.mana >= 15:
+            self.mana -= 15
+            return self.spell_power * 3
+        return 0
+
+class Rogue(Character):
+    def __init__(self, name):
+        super().__init__(name)
+        self.agility = 10
+        self.stealth = 8
+
+    def backstab(self):
+        if self.mana >= 5:
+            self.mana -= 5
+            return self.agility * 1.5
+        return 0
+
+
+
+
+hero = Character("Gandalf")
+hero.display_stats()
+
+warrior = Warrior("nika")
+warrior.display_stats()
+
+mage = Mage("akaki")
+mage.display_stats()
+
+rogue = Rogue("levani")
+rogue.display_stats()
